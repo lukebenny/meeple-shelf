@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Your shelf{% endblock %}
+{% block content %}
+<h1>Your game shelf</h1>
+<p class="lead">{{ games|length }} games ready for game night.</p>
+<ul class="cards">
+  {% for g in games %}
+  <li class="card">
+    <h2>{{ g.title }}</h2>
+    <p>{{ g.min_players }}&ndash;{{ g.max_players }} players &middot; {{ g.play_minutes }} min</p>
+    <p><span class="badge">{{ g.difficulty }}</span></p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
