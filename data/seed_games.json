@@ -3,5 +3,10 @@
   {"title": "Ticket to Ride", "min_players": 2, "max_players": 5, "play_minutes": 60, "difficulty": "Easy", "notes": "Great first game for roommates."},
   {"title": "Codenames", "min_players": 4, "max_players": 8, "play_minutes": 20, "difficulty": "Easy", "notes": "Best with a loud group."},
   {"title": "Azul", "min_players": 2, "max_players": 4, "play_minutes": 45, "difficulty": "Easy", "notes": "Pretty tiles, sneaky strategy."},
-  {"title": "Pandemic", "min_players": 2, "max_players": 4, "play_minutes": 45, "difficulty": "Medium", "notes": "Everyone wins or everyone loses."}
+  {"title": "Pandemic", "min_players": 2, "max_players": 4, "play_minutes": 45, "difficulty": "Medium", "notes": "Everyone wins or everyone loses."},
+  {"title": "Splendor", "min_players": 2, "max_players": 4, "play_minutes": 30, "difficulty": "Easy", "notes": "Collect gems, build an engine."},
+  {"title": "Carcassonne", "min_players": 2, "max_players": 5, "play_minutes": 40, "difficulty": "Easy", "notes": "Draw a tile, place a tile, steal a farm."},
+  {"title": "Terraforming Mars", "min_players": 1, "max_players": 5, "play_minutes": 120, "difficulty": "Hard", "notes": "Long and crunchy; clear the table first."},
+  {"title": "Exploding Kittens", "min_players": 2, "max_players": 5, "play_minutes": 15, "difficulty": "Easy", "notes": "Quick, silly, a little rude."},
+  {"title": "Wingspan", "min_players": 1, "max_players": 5, "play_minutes": 70, "difficulty": "Medium", "notes": "Calm bird-collecting engine builder."}
 ]
