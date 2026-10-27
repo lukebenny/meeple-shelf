@@ -14,6 +14,8 @@ BASE = Path(__file__).resolve().parent.parent
 def create_app():
     """App factory so tests can build the app with a throwaway database."""
     app = Flask(__name__)
+    # Needed for flash messages. A real secret is set in deployment via SECRET_KEY.
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
     # DB_PATH can be overridden (tests, containers); this is the default.
     app.config["DB_PATH"] = os.environ.get("DB_PATH", str(BASE / "instance" / "meeple.db"))
 
