@@ -24,6 +24,21 @@
     <input id="play_minutes" name="play_minutes" type="number" min="1" max="600" required value="{{ values.get('play_minutes', '') }}">
   </div>
 
+  <div class="field">
+    <label for="difficulty">Difficulty</label>
+    <select id="difficulty" name="difficulty" required>
+      <option value="">Choose one</option>
+      {% for d in difficulties %}
+      <option value="{{ d }}"{% if values.get('difficulty') == d %} selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes (optional)</label>
+    <textarea id="notes" name="notes" rows="3" maxlength="500">{{ values.get('notes', '') }}</textarea>
+  </div>
+
   <button type="submit">Add to shelf</button>
 </form>
 {% endblock %}
