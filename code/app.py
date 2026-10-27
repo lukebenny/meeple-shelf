@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
 import db
 
 # Project root (the folder that holds code/ and data/).
@@ -25,6 +25,14 @@ def create_app():
         with db.get_connection(app.config["DB_PATH"]) as conn:
             games = db.all_games(conn)
         return render_template("shelf.html", games=games)
+
+    @app.route("/games/<int:game_id>")
+    def game_detail(game_id):
+        with db.get_connection(app.config["DB_PATH"]) as conn:
+            game = db.get_game(conn, game_id)
+        if game is None:
+            abort(404)  # unknown id gives a "not found" page instead of a crash
+        return render_template("game.html", game=game)
 
     return app
 
