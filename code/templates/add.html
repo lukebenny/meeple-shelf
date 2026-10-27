@@ -8,6 +8,22 @@
     <input id="title" name="title" type="text" maxlength="80" required value="{{ values.get('title', '') }}">
   </div>
 
+  <div class="row">
+    <div class="field">
+      <label for="min_players">Minimum players</label>
+      <input id="min_players" name="min_players" type="number" min="1" max="20" required value="{{ values.get('min_players', '') }}">
+    </div>
+    <div class="field">
+      <label for="max_players">Maximum players</label>
+      <input id="max_players" name="max_players" type="number" min="1" max="20" required value="{{ values.get('max_players', '') }}">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="play_minutes">Play time (minutes)</label>
+    <input id="play_minutes" name="play_minutes" type="number" min="1" max="600" required value="{{ values.get('play_minutes', '') }}">
+  </div>
+
   <button type="submit">Add to shelf</button>
 </form>
 {% endblock %}
