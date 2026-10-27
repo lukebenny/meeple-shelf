@@ -1,4 +1,5 @@
 """Server-side checks for the Add Game form. Returns (clean_values, errors)."""
+from db import DIFFICULTIES
 
 
 def _to_int(raw):
@@ -12,8 +13,11 @@ def _to_int(raw):
 def validate_game(form):
     errors = {}
     title = (form.get("title") or "").strip()
+    notes = (form.get("notes") or "").strip()
     min_p = _to_int(form.get("min_players"))
     max_p = _to_int(form.get("max_players"))
+    minutes = _to_int(form.get("play_minutes"))
+    difficulty = form.get("difficulty")
 
     if not title:
         errors["title"] = "Please enter a title."
@@ -25,6 +29,13 @@ def validate_game(form):
         errors["max_players"] = "Enter a maximum between 1 and 20."
     elif min_p is not None and max_p < min_p:
         errors["max_players"] = "Maximum players cannot be less than the minimum."
+    if minutes is None or not 1 <= minutes <= 600:
+        errors["play_minutes"] = "Enter play time in minutes (1-600)."
+    if difficulty not in DIFFICULTIES:
+        errors["difficulty"] = "Choose Easy, Medium or Hard."
+    if len(notes) > 500:
+        errors["notes"] = "Notes must be 500 characters or fewer."
 
-    clean = {"title": title, "min_players": min_p, "max_players": max_p}
+    clean = {"title": title, "min_players": min_p, "max_players": max_p,
+             "play_minutes": minutes, "difficulty": difficulty, "notes": notes}
     return clean, errors
