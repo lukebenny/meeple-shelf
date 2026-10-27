@@ -2,41 +2,57 @@
 {% block title %}Add a game{% endblock %}
 {% block content %}
 <h1>Add a game</h1>
+{% if errors %}
+<div class="error-summary" role="alert">
+  <h2>Please fix {{ errors|length }} problem{{ '' if errors|length == 1 else 's' }}:</h2>
+  <ul>
+    {% for field, msg in errors.items() %}
+    <li><a href="#{{ field }}">{{ msg }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
 <form method="post" novalidate>
   <div class="field">
     <label for="title">Title</label>
-    <input id="title" name="title" type="text" maxlength="80" required value="{{ values.get('title', '') }}">
+    <input id="title" name="title" type="text" maxlength="80" required value="{{ values.get('title', '') }}"{% if 'title' in errors %} aria-invalid="true" aria-describedby="title-err"{% endif %}>
+    {% if 'title' in errors %}<span class="err" id="title-err">{{ errors['title'] }}</span>{% endif %}
   </div>
 
   <div class="row">
     <div class="field">
       <label for="min_players">Minimum players</label>
-      <input id="min_players" name="min_players" type="number" min="1" max="20" required value="{{ values.get('min_players', '') }}">
+      <input id="min_players" name="min_players" type="number" min="1" max="20" required value="{{ values.get('min_players', '') }}"{% if 'min_players' in errors %} aria-invalid="true" aria-describedby="min_players-err"{% endif %}>
+      {% if 'min_players' in errors %}<span class="err" id="min_players-err">{{ errors['min_players'] }}</span>{% endif %}
     </div>
     <div class="field">
       <label for="max_players">Maximum players</label>
-      <input id="max_players" name="max_players" type="number" min="1" max="20" required value="{{ values.get('max_players', '') }}">
+      <input id="max_players" name="max_players" type="number" min="1" max="20" required value="{{ values.get('max_players', '') }}"{% if 'max_players' in errors %} aria-invalid="true" aria-describedby="max_players-err"{% endif %}>
+      {% if 'max_players' in errors %}<span class="err" id="max_players-err">{{ errors['max_players'] }}</span>{% endif %}
     </div>
   </div>
 
   <div class="field">
     <label for="play_minutes">Play time (minutes)</label>
-    <input id="play_minutes" name="play_minutes" type="number" min="1" max="600" required value="{{ values.get('play_minutes', '') }}">
+    <input id="play_minutes" name="play_minutes" type="number" min="1" max="600" required value="{{ values.get('play_minutes', '') }}"{% if 'play_minutes' in errors %} aria-invalid="true" aria-describedby="play_minutes-err"{% endif %}>
+    {% if 'play_minutes' in errors %}<span class="err" id="play_minutes-err">{{ errors['play_minutes'] }}</span>{% endif %}
   </div>
 
   <div class="field">
     <label for="difficulty">Difficulty</label>
-    <select id="difficulty" name="difficulty" required>
+    <select id="difficulty" name="difficulty" required{% if 'difficulty' in errors %} aria-invalid="true" aria-describedby="difficulty-err"{% endif %}>
       <option value="">Choose one</option>
       {% for d in difficulties %}
       <option value="{{ d }}"{% if values.get('difficulty') == d %} selected{% endif %}>{{ d }}</option>
       {% endfor %}
     </select>
+    {% if 'difficulty' in errors %}<span class="err" id="difficulty-err">{{ errors['difficulty'] }}</span>{% endif %}
   </div>
 
   <div class="field">
     <label for="notes">Notes (optional)</label>
     <textarea id="notes" name="notes" rows="3" maxlength="500">{{ values.get('notes', '') }}</textarea>
+    {% if 'notes' in errors %}<span class="err" id="notes-err">{{ errors['notes'] }}</span>{% endif %}
   </div>
 
   <button type="submit">Add to shelf</button>
