@@ -4,3 +4,17 @@ from pathlib import Path
 
 # Valid difficulty labels, also used to build the form's dropdown.
 DIFFICULTIES = ["Easy", "Medium", "Hard"]
+
+# One row per game on the shelf. CHECK rules stop bad numbers at the database level.
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS games (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    title        TEXT    NOT NULL,
+    min_players  INTEGER NOT NULL CHECK (min_players >= 1),
+    max_players  INTEGER NOT NULL CHECK (max_players >= min_players),
+    play_minutes INTEGER NOT NULL CHECK (play_minutes > 0),
+    difficulty   TEXT    NOT NULL,
+    notes        TEXT    NOT NULL DEFAULT '',
+    created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+"""
