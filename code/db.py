@@ -1,4 +1,5 @@
 """Database helpers for Meeple Shelf (SQLite via the standard library)."""
+import json
 import sqlite3
 from pathlib import Path
 
@@ -38,4 +39,13 @@ def insert_game(conn, g):
         "VALUES (?, ?, ?, ?, ?, ?)",
         (g["title"], g["min_players"], g["max_players"], g["play_minutes"], g["difficulty"], g.get("notes", "")),
     )
-    return cur.lastrowid        
+    return cur.lastrowid
+
+def seed_if_empty(db_path, seed_file):
+    """Load starter games once, so a fresh container never shows an empty shelf."""
+    with get_connection(db_path) as conn:
+        count = conn.execute("SELECT COUNT(*) FROM games").fetchone()[0]
+        if count:
+            return
+        for g in json.loads(Path(seed_file).read_text(encoding="utf-8")):
+            insert_game(conn, g)       
