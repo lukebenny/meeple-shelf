@@ -2,9 +2,10 @@
 import os
 from pathlib import Path
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request
 
 import db
+from validation import validate_game
 
 # Project root (the folder that holds code/ and data/).
 BASE = Path(__file__).resolve().parent.parent
@@ -35,9 +36,14 @@ def create_app():
             abort(404)  # unknown id gives a "not found" page instead of a crash
         return render_template("game.html", game=game)
 
-    @app.route("/add")
+    @app.route("/add", methods=["GET", "POST"])
     def add_game():
-        # Show an empty form; saving comes in the next commits.
+        if request.method == "POST":
+            clean, errors = validate_game(request.form)
+            if errors:
+                # Show the form again with what the visitor typed and the messages.
+                return render_template("add.html", values=request.form, errors=errors,
+                                       difficulties=db.DIFFICULTIES), 400
         return render_template("add.html", values={}, errors={}, difficulties=db.DIFFICULTIES)
 
     return app
