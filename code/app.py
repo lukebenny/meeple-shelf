@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from flask import Flask, abort, render_template
+
 import db
 
 # Project root (the folder that holds code/ and data/).
@@ -33,6 +34,11 @@ def create_app():
         if game is None:
             abort(404)  # unknown id gives a "not found" page instead of a crash
         return render_template("game.html", game=game)
+
+    @app.route("/add")
+    def add_game():
+        # Show an empty form; saving comes in the next commits.
+        return render_template("add.html", values={}, errors={}, difficulties=db.DIFFICULTIES)
 
     return app
 
