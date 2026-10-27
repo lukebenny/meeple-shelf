@@ -7,8 +7,18 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main id="main">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="logo">Meeple Shelf</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Shelf</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
+  <footer><p>Meeple Shelf &middot; a Software Engineering unit project</p></footer>
 </body>
 </html>
