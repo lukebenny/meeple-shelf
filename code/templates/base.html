@@ -17,6 +17,9 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<div class="flash" role="status">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
   </main>
   <footer><p>Meeple Shelf &middot; a Software Engineering unit project</p></footer>
