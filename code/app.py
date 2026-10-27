@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 import db
 from validation import validate_game
@@ -46,6 +46,11 @@ def create_app():
                 # Show the form again with what the visitor typed and the messages.
                 return render_template("add.html", values=request.form, errors=errors,
                                        difficulties=db.DIFFICULTIES), 400
+            # Valid input: save it, say so, and jump to the new game's page.
+            with db.get_connection(app.config["DB_PATH"]) as conn:
+                new_id = db.insert_game(conn, clean)
+            flash(f"Added {clean['title']} to your shelf!")
+            return redirect(url_for("game_detail", game_id=new_id))
         return render_template("add.html", values={}, errors={}, difficulties=db.DIFFICULTIES)
 
     return app
