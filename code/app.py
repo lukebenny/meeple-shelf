@@ -2,8 +2,7 @@
 import os
 from pathlib import Path
 
-from flask import Flask
-
+from flask import Flask, render_template
 import db
 
 # Project root (the folder that holds code/ and data/).
@@ -22,8 +21,10 @@ def create_app():
 
     @app.route("/")
     def shelf():
-        # Temporary page; the real shelf page comes later.
-        return "<h1>Meeple Shelf</h1>"
+        # Read every game from SQLite and let the template draw the cards.
+        with db.get_connection(app.config["DB_PATH"]) as conn:
+            games = db.all_games(conn)
+        return render_template("shelf.html", games=games)
 
     return app
 
