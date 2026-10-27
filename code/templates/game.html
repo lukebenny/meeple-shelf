@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('shelf') }}">&larr; Back to the shelf</a></p>
+<h1>{{ game.title }}</h1>
+<dl class="facts">
+  <dt>Players</dt><dd>{{ game.min_players }}&ndash;{{ game.max_players }}</dd>
+  <dt>Play time</dt><dd>{{ game.play_minutes }} minutes</dd>
+  <dt>Difficulty</dt><dd>{{ game.difficulty }}</dd>
+  <dt>Added</dt><dd>{{ game.created_at[:10] }}</dd>
+</dl>
+<h2>Notes</h2>
+<p>{{ game.notes or 'No notes yet.' }}</p>
+{% endblock %}
