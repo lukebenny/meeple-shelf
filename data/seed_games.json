@@ -1,0 +1,7 @@
+[
+  {"title": "Catan", "min_players": 3, "max_players": 4, "play_minutes": 90, "difficulty": "Medium", "notes": "Trade wood for sheep and argue about the robber."},
+  {"title": "Ticket to Ride", "min_players": 2, "max_players": 5, "play_minutes": 60, "difficulty": "Easy", "notes": "Great first game for roommates."},
+  {"title": "Codenames", "min_players": 4, "max_players": 8, "play_minutes": 20, "difficulty": "Easy", "notes": "Best with a loud group."},
+  {"title": "Azul", "min_players": 2, "max_players": 4, "play_minutes": 45, "difficulty": "Easy", "notes": "Pretty tiles, sneaky strategy."},
+  {"title": "Pandemic", "min_players": 2, "max_players": 4, "play_minutes": 45, "difficulty": "Medium", "notes": "Everyone wins or everyone loses."}
+]
