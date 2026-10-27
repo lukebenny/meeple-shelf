@@ -49,3 +49,7 @@ def seed_if_empty(db_path, seed_file):
             return
         for g in json.loads(Path(seed_file).read_text(encoding="utf-8")):
             insert_game(conn, g)       
+
+def all_games(conn):
+    """Return every game, sorted by title ignoring upper/lower case."""
+    return conn.execute("SELECT * FROM games ORDER BY title COLLATE NOCASE").fetchall()
