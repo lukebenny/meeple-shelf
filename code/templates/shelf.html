@@ -6,7 +6,7 @@
 <ul class="cards">
   {% for g in games %}
   <li class="card">
-    <h2>{{ g.title }}</h2>
+    <h2><a href="{{ url_for('game_detail', game_id=g.id) }}">{{ g.title }}</a></h2>
     <p>{{ g.min_players }}&ndash;{{ g.max_players }} players &middot; {{ g.play_minutes }} min</p>
     <p><span class="badge">{{ g.difficulty }}</span></p>
   </li>
