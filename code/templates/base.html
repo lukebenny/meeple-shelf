@@ -12,7 +12,8 @@
     <p class="logo">Meeple Shelf</p>
     <nav aria-label="Main">
       <ul>
-        <li><a href="/">Shelf</a></li>
+        <li><a href="{{ url_for('shelf') }}"{% if request.endpoint == 'shelf' %} aria-current="page"{% endif %}>Shelf</a></li>
+        <li><a href="{{ url_for('add_game') }}"{% if request.endpoint == 'add_game' %} aria-current="page"{% endif %}>Add a game</a></li>
       </ul>
     </nav>
   </header>
