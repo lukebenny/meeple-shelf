@@ -53,3 +53,7 @@ def seed_if_empty(db_path, seed_file):
 def all_games(conn):
     """Return every game, sorted by title ignoring upper/lower case."""
     return conn.execute("SELECT * FROM games ORDER BY title COLLATE NOCASE").fetchall()
+
+def get_game(conn, game_id):
+    """Return one game by id, or None if it doesn't exist."""
+    return conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
