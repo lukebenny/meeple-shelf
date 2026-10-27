@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Add a game{% endblock %}
+{% block content %}
+<h1>Add a game</h1>
+<form method="post" novalidate>
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" maxlength="80" required value="{{ values.get('title', '') }}">
+  </div>
+
+  <button type="submit">Add to shelf</button>
+</form>
+{% endblock %}
