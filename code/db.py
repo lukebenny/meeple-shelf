@@ -24,3 +24,9 @@ def get_connection(db_path):
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
+
+def init_db(db_path):
+    """Create the table if needed (safe to run on every start)."""
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    with get_connection(db_path) as conn:
+        conn.executescript(SCHEMA)
