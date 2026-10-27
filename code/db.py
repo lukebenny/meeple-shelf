@@ -30,3 +30,12 @@ def init_db(db_path):
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     with get_connection(db_path) as conn:
         conn.executescript(SCHEMA)
+
+def insert_game(conn, g):
+    """Insert one game using a parameterized query (the ? marks stop SQL injection)."""
+    cur = conn.execute(
+        "INSERT INTO games (title, min_players, max_players, play_minutes, difficulty, notes) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (g["title"], g["min_players"], g["max_players"], g["play_minutes"], g["difficulty"], g.get("notes", "")),
+    )
+    return cur.lastrowid        
