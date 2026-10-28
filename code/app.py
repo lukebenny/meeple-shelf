@@ -55,6 +55,11 @@ def create_app():
     @app.route("/about")
     def about():
         return render_template("about.html")
+
+    @app.errorhandler(404)
+    def not_found(_):
+        # Show our friendly page (with the right 404 status) for unknown URLs.
+        return render_template("404.html"), 404
     return app
 
 
