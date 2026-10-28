@@ -48,3 +48,19 @@ def test_invalid_input_is_rejected(client, bad):
     response = client.post("/add", data=valid_form(**bad))
     assert response.status_code == 400
     assert b"error-summary" in response.data
+
+def test_notes_html_is_escaped(client):
+    # Visitor text must show as plain text, never run as HTML.
+    client.post("/add", data=valid_form(notes="<script>alert(1)</script>"), follow_redirects=True)
+    assert b"<script>alert(1)</script>" not in client.get("/games/11").data
+
+
+def test_form_labels_and_page_language(client):
+    html = client.get("/add").data.decode()
+    assert '<html lang="en">' in html
+    for field in ["title", "min_players", "max_players", "play_minutes", "difficulty"]:
+        assert f'for="{field}"' in html  # every control has a label
+
+
+def test_about_page(client):
+    assert client.get("/about").status_code == 200
