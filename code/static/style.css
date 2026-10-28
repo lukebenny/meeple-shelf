@@ -64,3 +64,8 @@ h1 { font-size: 2.2rem; line-height: 1.2; margin-top: .5rem; }
 .card.diff-easy { border-top: 12px solid var(--teal); }
 .card.diff-medium { border-top: 12px solid var(--tangerine); }
 .card.diff-hard { border-top: 12px solid var(--grape); }
+
+/* Game detail page. */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; background: var(--white); border: 3px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.4rem; }
+.facts dt { font-weight: 800; }
+.facts dd { margin: 0; }
