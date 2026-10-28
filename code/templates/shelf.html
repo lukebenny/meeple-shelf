@@ -5,7 +5,7 @@
 <p class="lead">{{ games|length }} games ready for game night.</p>
 <ul class="cards">
   {% for g in games %}
-  <li class="card">
+  <li class="card diff-{{ g.difficulty|lower }}">
     <h2><a href="{{ url_for('game_detail', game_id=g.id) }}">{{ g.title }}</a></h2>
     <p>{{ g.min_players }}&ndash;{{ g.max_players }} players &middot; {{ g.play_minutes }} min</p>
     <p><span class="badge">{{ g.difficulty }}</span></p>
