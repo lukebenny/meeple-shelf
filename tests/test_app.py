@@ -25,3 +25,26 @@ def test_shelf_shows_seeded_games(client):
 def test_detail_page_and_404(client):
     assert b"Players" in client.get("/games/1").data
     assert client.get("/games/9999").status_code == 404
+
+def valid_form(**changes):
+    form = {"title": "Sushi Go", "min_players": "2", "max_players": "5",
+            "play_minutes": "15", "difficulty": "Easy", "notes": "Pass the plates."}
+    form.update(changes)
+    return form
+
+
+def test_add_game_saves_and_redirects(client):
+    response = client.post("/add", data=valid_form(), follow_redirects=True)
+    assert response.status_code == 200
+    assert b"Sushi Go" in response.data
+    assert b"Sushi Go" in client.get("/").data
+
+
+@pytest.mark.parametrize("bad", [
+    {"title": ""}, {"min_players": "0"}, {"min_players": "abc"},
+    {"min_players": "4", "max_players": "2"}, {"play_minutes": "-5"}, {"difficulty": "Impossible"},
+])
+def test_invalid_input_is_rejected(client, bad):
+    response = client.post("/add", data=valid_form(**bad))
+    assert response.status_code == 400
+    assert b"error-summary" in response.data
