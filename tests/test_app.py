@@ -21,3 +21,7 @@ def test_shelf_shows_seeded_games(client):
     assert response.status_code == 200
     assert b"Catan" in response.data
     assert b"10 games" in response.data
+
+def test_detail_page_and_404(client):
+    assert b"Players" in client.get("/games/1").data
+    assert client.get("/games/9999").status_code == 404
