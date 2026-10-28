@@ -48,3 +48,14 @@ a:hover { color: var(--teal); }
 .site-header a:hover, .site-header a[aria-current="page"] { background: var(--white); color: var(--grape); }
 /* The dark outline is invisible on purple, so use white inside the header. */
 .site-header :focus-visible { outline-color: var(--white); }
+
+/* Page layout and shelf cards. */
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin-top: .5rem; }
+.lead { font-size: 1.2rem; }
+
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card { background: var(--white); border: 3px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: 5px 5px 0 var(--ink); }
+.card h2 { margin: 0 0 .3rem; font-size: 1.35rem; }
+.card p { margin: .2rem 0; }
+.badge { display: inline-block; background: var(--ink); color: var(--white); border-radius: 999px; padding: .1rem .8rem; font-size: .95rem; font-weight: 700; }
