@@ -45,3 +45,11 @@ With the image built, run the test suite inside the container:
     docker run --rm -v "$PWD/tests:/app/tests:Z" meeple-shelf python -m pytest tests -v
 
 The saved output from the last run is in `tests/test_results.txt` (12 tests passing). Manual checks are listed in `tests/MANUAL_CHECKLIST.md`.
+
+## Accessibility
+Skip-to-content link, semantic landmarks, labeled form fields, an error summary that links to each field, visible keyboard focus, difficulty shown as text as well as color, a high-contrast palette, a responsive layout and reduced-motion-safe animation.
+
+## Authors and contributions
+Luke Benny: sole author. Planned the project, wrote the Flask, SQLite, HTML and CSS code, wrote the tests, and set up the container and repository.
+
+An LLM (Claude) was used as an assistant for code suggestions and documentation drafts. All code was reviewed, tested and committed by the author.
