@@ -22,3 +22,19 @@ Python 3.12, Flask, Jinja2 templates, SQLite (the built-in `sqlite3` module), HT
 | `tests/` | pytest suite, saved results (`test_results.txt`) and a manual checklist |
 | `docs/` | Supporting screenshots and documentation |
 | `report/` | Home of the final report (Week 10) |
+
+## Setup and run (container)
+Requires Docker or Podman. On rlogin, the `docker` command runs Podman.
+
+    git clone <repo URL>
+    cd meeple-shelf
+    docker build -t meeple-shelf .
+    docker run --rm -d -p <PORT>:5000 -v meeple-data:/app/instance --name web meeple-shelf
+
+Choose any free `<PORT>`. Then open `http://localhost:<PORT>` (use `127.0.0.1` if `localhost` does not work). On rlogin, forward the port in VS Code's Ports tab first.
+
+The `meeple-data` volume keeps added games after the container restarts. Stop the container with:
+
+    docker stop web
+
+The app listens on both IPv4 and IPv6 inside the container, which port forwarding on rlogin needs.
