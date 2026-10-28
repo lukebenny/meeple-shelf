@@ -1,0 +1,31 @@
+/* Meeple Shelf theme: playful and bright, but every text/background pair keeps strong contrast. */
+:root {
+  --ink: #1d1b2e;
+  --cream: #fff8e7;
+  --grape: #4b2a8a;
+  --tangerine: #ffb347;
+  --teal: #0b6e6e;
+  --white: #ffffff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+a { color: var(--grape); text-underline-offset: 3px; }
+a:hover { color: var(--teal); }
+
+/* Visible keyboard focus on every interactive element. */
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* "Skip to main content" link: hidden until a keyboard user tabs to it. */
+.skip { position: absolute; left: -999px; top: 0; background: var(--white); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
