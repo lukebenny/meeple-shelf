@@ -38,3 +38,10 @@ The `meeple-data` volume keeps added games after the container restarts. Stop th
     docker stop web
 
 The app listens on both IPv4 and IPv6 inside the container, which port forwarding on rlogin needs.
+
+## Reproduce the test results
+With the image built, run the test suite inside the container:
+
+    docker run --rm -v "$PWD/tests:/app/tests:Z" meeple-shelf python -m pytest tests -v
+
+The saved output from the last run is in `tests/test_results.txt` (12 tests passing). Manual checks are listed in `tests/MANUAL_CHECKLIST.md`.
