@@ -69,3 +69,13 @@ h1 { font-size: 2.2rem; line-height: 1.2; margin-top: .5rem; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; background: var(--white); border: 3px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.4rem; }
 .facts dt { font-weight: 800; }
 .facts dd { margin: 0; }
+
+/* Add-game form. */
+form { background: var(--white); border: 3px solid var(--ink); border-radius: var(--radius); padding: 1.2rem; max-width: 36rem; }
+.field { margin-bottom: 1rem; display: flex; flex-direction: column; }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.row .field { flex: 1 1 10rem; }
+label { font-weight: 800; margin-bottom: .25rem; }
+input, select, textarea { font: inherit; padding: .6rem; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); color: var(--ink); }
+button { font: inherit; font-weight: 800; background: var(--grape); color: var(--white); border: 3px solid var(--ink); border-radius: 999px; padding: .7rem 1.6rem; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+button:hover { background: var(--teal); }
