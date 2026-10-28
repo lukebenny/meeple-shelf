@@ -52,7 +52,9 @@ def create_app():
             flash(f"Added {clean['title']} to your shelf!")
             return redirect(url_for("game_detail", game_id=new_id))
         return render_template("add.html", values={}, errors={}, difficulties=db.DIFFICULTIES)
-
+    @app.route("/about")
+    def about():
+        return render_template("about.html")
     return app
 
 
