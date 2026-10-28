@@ -79,3 +79,11 @@ label { font-weight: 800; margin-bottom: .25rem; }
 input, select, textarea { font: inherit; padding: .6rem; border: 3px solid var(--ink); border-radius: 8px; background: var(--white); color: var(--ink); }
 button { font: inherit; font-weight: 800; background: var(--grape); color: var(--white); border: 3px solid var(--ink); border-radius: 999px; padding: .7rem 1.6rem; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
 button:hover { background: var(--teal); }
+
+/* Error and success messages, and footer. */
+[aria-invalid="true"] { border-color: #b00020; }
+.err { color: #8a0018; font-weight: 700; margin-top: .25rem; }
+.error-summary { border: 3px solid #b00020; background: #fff0f2; border-radius: var(--radius); padding: .5rem 1.2rem; margin-bottom: 1rem; max-width: 36rem; }
+.error-summary h2 { font-size: 1.1rem; }
+.flash { background: #d9f5e6; border: 3px solid var(--teal); border-radius: var(--radius); padding: .1rem 1rem; margin-bottom: 1rem; font-weight: 700; }
+footer { text-align: center; padding: 1.5rem; font-size: .95rem; }
