@@ -47,3 +47,19 @@ def validate_game(form):
     clean = {"title": title, "min_players": min_p, "max_players": max_p,
              "play_minutes": minutes, "difficulty": difficulty, "notes": notes}
     return clean, errors
+
+def validate_pick(args):
+    """Check the Game Night Picker inputs. Returns (clean_values, errors)."""
+    errors = {}
+    players = _to_int(args.get("players"))
+    minutes = _to_int(args.get("minutes"))
+    difficulty = args.get("difficulty") or ""   # empty means "any difficulty"
+
+    if players is None or not 1 <= players <= 20:
+        errors["players"] = "Enter a group size between 1 and 20."
+    if minutes is None or not 1 <= minutes <= 600:
+        errors["minutes"] = "Enter the minutes you have (1-600)."
+    if difficulty and difficulty not in DIFFICULTIES:
+        errors["difficulty"] = "Choose Easy, Medium, Hard or any."
+
+    return {"players": players, "minutes": minutes, "difficulty": difficulty}, errors
