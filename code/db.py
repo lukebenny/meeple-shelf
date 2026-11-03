@@ -65,3 +65,15 @@ def all_games(conn):
 def get_game(conn, game_id):
     """Return one game by id, or None if it doesn't exist."""
     return conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
+
+def find_games(conn, players, minutes, difficulty=None):
+    """Games that fit the group size and time limit, in random order (for the Game Night Picker)."""
+    sql = ("SELECT * FROM games "
+           "WHERE min_players <= ? AND max_players >= ? AND play_minutes <= ?")
+    params = [players, players, minutes]
+    if difficulty:
+        sql += " AND difficulty = ?"
+        params.append(difficulty)
+    # ORDER BY RANDOM() gives a different set each time; LIMIT 3 keeps the answer short.
+    sql += " ORDER BY RANDOM() LIMIT 3"
+    return conn.execute(sql, params).fetchall()
