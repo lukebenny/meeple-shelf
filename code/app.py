@@ -14,6 +14,7 @@ from flask import Flask, abort, flash, redirect, render_template, request, url_f
 
 import db
 from validation import validate_game
+from validation import validate_pick
 
 # Project root (the folder that holds code/ and data/).
 BASE = Path(__file__).resolve().parent.parent
@@ -68,7 +69,24 @@ def create_app():
     def not_found(_):
         # Show our friendly page (with the right 404 status) for unknown URLs.
         return render_template("404.html"), 404
+        
+    @app.route("/picker")
+    def picker():
+        # GET (not POST) so a result page is just a link you can bookmark or share.
+        if not request.args:
+            return render_template("picker.html", values={}, errors={}, picks=None,
+                                   difficulties=db.DIFFICULTIES)
+        clean, errors = validate_pick(request.args)
+        if errors:
+            return render_template("picker.html", values=request.args, errors=errors, picks=None,
+                                   difficulties=db.DIFFICULTIES), 400
+        with db.get_connection(app.config["DB_PATH"]) as conn:
+            picks = db.find_games(conn, clean["players"], clean["minutes"], clean["difficulty"])
+        return render_template("picker.html", values=request.args, errors={}, picks=picks,
+                               difficulties=db.DIFFICULTIES)
     return app
+
+
 
 
 if __name__ == "__main__":
