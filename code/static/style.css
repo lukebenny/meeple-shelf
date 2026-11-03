@@ -103,3 +103,6 @@ footer { text-align: center; padding: 1.5rem; font-size: .95rem; }
   .card { transition: transform .15s; }
   .card:hover { transform: translateY(-3px); }
 }
+
+/* Game Night Picker results use h3 headings inside cards. */
+.card h3 { margin: 0 0 .3rem; font-size: 1.35rem; }
