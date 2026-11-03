@@ -50,3 +50,23 @@ in relation to grading.
   <button type="submit">Pick a game</button>
 </form>
 {% endblock %}
+
+{% if picks is not none %}
+<section aria-labelledby="results-heading">
+  <h2 id="results-heading">Tonight's picks</h2>
+  {% if picks %}
+  <ul class="cards">
+    {% for g in picks %}
+    <li class="card diff-{{ g.difficulty|lower }}">
+      <h3><a href="{{ url_for('game_detail', game_id=g.id) }}">{{ g.title }}</a></h3>
+      <p>{{ g.min_players }}&ndash;{{ g.max_players }} players &middot; {{ g.play_minutes }} min</p>
+      <p><span class="badge">{{ g.difficulty }}</span></p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p>Not feeling these? Press "Pick a game" again for a new set.</p>
+  {% else %}
+  <p>No games on your shelf fit that. Try more time or a different kind of night, or <a href="{{ url_for('add_game') }}">add a game</a>.</p>
+  {% endif %}
+</section>
+{% endif %}
