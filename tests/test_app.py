@@ -72,3 +72,23 @@ def test_form_labels_and_page_language(client):
 
 def test_about_page(client):
     assert client.get("/about").status_code == 200
+
+def test_picker_form_loads(client):
+    assert client.get("/picker").status_code == 200
+
+
+def test_picker_returns_games_that_fit(client):
+    response = client.get("/picker?players=4&minutes=60&difficulty=")
+    assert response.status_code == 200
+    assert b"Tonight" in response.data
+
+
+def test_picker_rejects_bad_input(client):
+    response = client.get("/picker?players=x&minutes=60&difficulty=")
+    assert response.status_code == 400
+    assert b"error-summary" in response.data
+
+
+def test_picker_says_when_nothing_fits(client):
+    response = client.get("/picker?players=15&minutes=10&difficulty=")
+    assert b"No games on your shelf fit" in response.data
