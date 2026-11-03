@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Game Night Picker{% endblock %}
+{% block content %}
+<h1>Game Night Picker</h1>
+<p class="lead">Tell us about tonight and we'll pick something from your shelf.</p>
+{% if errors %}
+<div class="error-summary" role="alert">
+  <h2>Please fix {{ errors|length }} problem{{ '' if errors|length == 1 else 's' }}:</h2>
+  <ul>
+    {% for field, msg in errors.items() %}
+    <li><a href="#{{ field }}">{{ msg }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<form method="get" action="{{ url_for('picker') }}" novalidate>
+  <div class="field">
+    <label for="players">How many people are playing?</label>
+    <input id="players" name="players" type="number" min="1" max="20" required value="{{ values.get('players', '') }}"{% if 'players' in errors %} aria-invalid="true" aria-describedby="players-err"{% endif %}>
+    {% if 'players' in errors %}<span class="err" id="players-err">{{ errors['players'] }}</span>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="minutes">How many minutes do you have?</label>
+    <input id="minutes" name="minutes" type="number" min="1" max="600" required value="{{ values.get('minutes', '') }}"{% if 'minutes' in errors %} aria-invalid="true" aria-describedby="minutes-err"{% endif %}>
+    {% if 'minutes' in errors %}<span class="err" id="minutes-err">{{ errors['minutes'] }}</span>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="difficulty">What kind of night?</label>
+    <select id="difficulty" name="difficulty"{% if 'difficulty' in errors %} aria-invalid="true" aria-describedby="difficulty-err"{% endif %}>
+      <option value="">Anything goes</option>
+      {% for d in difficulties %}
+      <option value="{{ d }}"{% if values.get('difficulty') == d %} selected{% endif %}>{{ d }} games</option>
+      {% endfor %}
+    </select>
+    {% if 'difficulty' in errors %}<span class="err" id="difficulty-err">{{ errors['difficulty'] }}</span>{% endif %}
+  </div>
+
+  <button type="submit">Pick a game</button>
+</form>
+{% endblock %}
