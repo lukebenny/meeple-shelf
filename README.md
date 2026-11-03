@@ -63,3 +63,18 @@ Skip-to-content link, semantic landmarks, labeled form fields, an error summary 
 Luke Benny: sole author. Planned the project, wrote the Flask, SQLite, HTML and CSS code, wrote the tests, and set up the container and repository.
 
 An LLM (Claude) was used as an assistant for code suggestions and documentation drafts. All code was reviewed, tested and committed by the author.
+
+## Live deployment (Discovery)
+The final site runs in a container on the Discovery cluster (CS Launch):
+
+http://lukebenny-meeple.discovery.cs.vt.edu/
+
+Use eduroam or the VT VPN to reach it. To deploy a new version:
+
+    docker build -t meeple-shelf .
+    docker tag meeple-shelf container.cs.vt.edu/lukebenny/meeple-shelf/meeple-web:latest
+    docker push container.cs.vt.edu/lukebenny/meeple-shelf/meeple-web:latest
+
+Then redeploy the `meeple` deployment in the `lukebenny-week8` namespace on launch.cs.vt.edu (Workloads, Deployments, Redeploy). The deployment uses the `vt-registry` pull secret, container port 5000, and a `SECRET_KEY` environment variable.
+
+Note: the database lives inside the container, so games added on the live site may reset when the pod restarts.
