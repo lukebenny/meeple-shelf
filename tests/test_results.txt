@@ -10,19 +10,23 @@
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
 cachedir: .pytest_cache
 rootdir: /app
-collecting ... collected 12 items
+collecting ... collected 16 items
 
-tests/test_app.py::test_shelf_shows_seeded_games PASSED                  [  8%]
-tests/test_app.py::test_detail_page_and_404 PASSED                       [ 16%]
-tests/test_app.py::test_add_game_saves_and_redirects PASSED              [ 25%]
-tests/test_app.py::test_invalid_input_is_rejected[bad0] PASSED           [ 33%]
-tests/test_app.py::test_invalid_input_is_rejected[bad1] PASSED           [ 41%]
-tests/test_app.py::test_invalid_input_is_rejected[bad2] PASSED           [ 50%]
-tests/test_app.py::test_invalid_input_is_rejected[bad3] PASSED           [ 58%]
-tests/test_app.py::test_invalid_input_is_rejected[bad4] PASSED           [ 66%]
-tests/test_app.py::test_invalid_input_is_rejected[bad5] PASSED           [ 75%]
-tests/test_app.py::test_notes_html_is_escaped PASSED                     [ 83%]
-tests/test_app.py::test_form_labels_and_page_language PASSED             [ 91%]
-tests/test_app.py::test_about_page PASSED                                [100%]
+tests/test_app.py::test_shelf_shows_seeded_games PASSED                  [  6%]
+tests/test_app.py::test_detail_page_and_404 PASSED                       [ 12%]
+tests/test_app.py::test_add_game_saves_and_redirects PASSED              [ 18%]
+tests/test_app.py::test_invalid_input_is_rejected[bad0] PASSED           [ 25%]
+tests/test_app.py::test_invalid_input_is_rejected[bad1] PASSED           [ 31%]
+tests/test_app.py::test_invalid_input_is_rejected[bad2] PASSED           [ 37%]
+tests/test_app.py::test_invalid_input_is_rejected[bad3] PASSED           [ 43%]
+tests/test_app.py::test_invalid_input_is_rejected[bad4] PASSED           [ 50%]
+tests/test_app.py::test_invalid_input_is_rejected[bad5] PASSED           [ 56%]
+tests/test_app.py::test_notes_html_is_escaped PASSED                     [ 62%]
+tests/test_app.py::test_form_labels_and_page_language PASSED             [ 68%]
+tests/test_app.py::test_about_page PASSED                                [ 75%]
+tests/test_app.py::test_picker_form_loads PASSED                         [ 81%]
+tests/test_app.py::test_picker_returns_games_that_fit PASSED             [ 87%]
+tests/test_app.py::test_picker_rejects_bad_input PASSED                  [ 93%]
+tests/test_app.py::test_picker_says_when_nothing_fits PASSED             [100%]
 
-============================== 12 passed in 0.37s ==============================
+============================== 16 passed in 0.47s ==============================
