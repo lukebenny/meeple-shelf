@@ -23,6 +23,7 @@ in relation to grading.
       <ul>
         <li><a href="{{ url_for('shelf') }}"{% if request.endpoint == 'shelf' %} aria-current="page"{% endif %}>Shelf</a></li>
         <li><a href="{{ url_for('add_game') }}"{% if request.endpoint == 'add_game' %} aria-current="page"{% endif %}>Add a game</a></li>
+        <li><a href="{{ url_for('picker') }}"{% if request.endpoint == 'picker' %} aria-current="page"{% endif %}>Game Night Picker</a></li>
         <li><a href="{{ url_for('about') }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a></li>
       </ul>
     </nav>
