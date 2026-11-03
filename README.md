@@ -15,11 +15,11 @@ A playful, accessible board game collection tracker built for the Software Engin
 ## Overview and purpose
 Meeple Shelf keeps a shelf of the board games you own: how many people can play, how long a game takes, how hard it is, and notes. Visitors can browse the shelf, open a game's page, and add a new game.
 
-Pages: **Shelf** (`/`), **Game detail** (`/games/<id>`), **Add a game** (`/add`) and **About** (`/about`).
+Pages: **Shelf** (`/`), **Game detail** (`/games/<id>`), **Add a game** (`/add`), **Game Night Picker** (`/picker`) and **About** (`/about`).
 
 Data stored in SQLite (`games` table): title, minimum and maximum players, play minutes, difficulty, notes and the date added.
 
-Planned for Week 10: the **Game Night Picker**, which suggests games from the shelf by group size, time and mood.
+Flagship feature (added in Week 10): the **Game Night Picker**. Enter how many people are playing, how many minutes you have, and what kind of night you want (any difficulty, Easy, Medium or Hard), and the site suggests up to three matching games from your shelf. Press the button again for a new set. The planned "mood" option became a difficulty choice, because difficulty is already stored for every game.
 
 ## Technologies
 Python 3.12, Flask, Jinja2 templates, SQLite (the built-in `sqlite3` module), HTML, CSS, pytest, and Docker (Podman on rlogin).
